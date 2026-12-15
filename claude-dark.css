@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Anthropic Serif Web Text";
-    src: url("./claude-fonts/c66fc489e-C-BHYa_K.ttf") format("truetype");
+    src: url("./claude-fonts/AnthropicSerif-WebText.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
     font-family: "Anthropic Sans Web Text";
-    src: url("./claude-fonts/cc27851ad-CFxw3nG7.ttf") format("truetype");
+    src: url("./claude-fonts/AnthropicSans-WebText.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
     font-family: "Anthropic Mono Variable";
-    src: url("./claude-fonts/c5dbe0935-B88FVziN.ttf") format("truetype");
+    src: url("./claude-fonts/AnthropicMono-Variable.ttf") format("truetype");
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
@@ -173,7 +173,7 @@ sup.md-footnote,
 
     /* Blockquote */
     --quote-font-color: #c2c0b6;
-    --quote-boder: #dedcd126;
+    --quote-border: #dedcd126;
 
     /* Accent */
     --LOGO-color: #D97757;
@@ -332,7 +332,7 @@ body {
     display: none !important;
 }
 
-/* ---------- 3. 右键菜单 ---------- */
+/* ---------- 3. 右键菜单与悬浮编辑工具栏 ---------- */
 
 #context-menu li[data-group="search"][data-key="search-default"] *,
 #context-menu li[data-group="search"][data-key="search-default"],
@@ -346,6 +346,28 @@ body {
     display: none !important;
 }
 
+/* 工具栏外层负责模糊，菜单和按钮提示由 Typora 单独挂载。 */
+body .ty-editor-toolbar,
+body .ty-editor-toolbar-menu {
+    filter: none;
+    border-color: var(--border-color-15);
+}
+
+body .ty-editor-toolbar-inner,
+body .ty-editor-toolbar-hint {
+    background: transparent;
+    border-radius: inherit;
+}
+
+body .ty-editor-toolbar-tooltip {
+    color: var(--text-color);
+}
+
+/* 按下子按钮时，覆盖 Typora 对 [contenteditable=false] 的阴影重置。 */
+body .ty-editor-toolbar,
+body .ty-editor-toolbar-menu,
+body :is(.ty-editor-toolbar, .ty-editor-toolbar-menu):is(:active, :focus),
+body .ty-editor-toolbar-tooltip,
 #context-menu,
 .dropdown-menu {
     background: rgba(38, 38, 36, 0.78);
@@ -355,7 +377,11 @@ body {
     box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.36),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
 
+body .ty-editor-toolbar-menu,
+#context-menu,
+.dropdown-menu {
     border-radius: 12px;
 }
 
@@ -386,12 +412,17 @@ body {
     }
 }
 
-/* 右下角弹出面板从底部微入场 */
+/* 工具栏的一级菜单从按钮上方展开，子菜单保持原位。 */
+.ty-editor-toolbar-menu:not(.ty-editor-toolbar-submenu),
 .ty-show-spell-check #spell-check-panel,
 .ty-show-word-count #footer-word-count-info.dropdown-menu {
     transform-origin: bottom right;
     animation: claude-footer-menu-in 120ms cubic-bezier(.16, 1, .3, 1) both;
     will-change: opacity, transform;
+}
+
+.ty-editor-toolbar-menu:not(.ty-editor-toolbar-submenu) {
+    transform-origin: bottom left;
 }
 
 @keyframes claude-footer-menu-in {
@@ -411,12 +442,33 @@ body {
     #context-menu,
     #file-menu.show,
     #outline-menu.show,
+    .ty-editor-toolbar-menu:not(.ty-editor-toolbar-submenu),
     .ty-show-spell-check #spell-check-panel,
     .ty-show-word-count #footer-word-count-info.dropdown-menu {
         animation: none;
     }
 }
 
+body .ty-editor-toolbar-btn {
+    color: var(--font-color);
+    opacity: 0.72;
+}
+
+body .ty-editor-toolbar-btn:focus-visible {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+body .ty-editor-toolbar-divider {
+    background: var(--border-color-15);
+}
+
+/* 保留分组间距，菜单项使用与右键菜单一致的文字高亮。 */
+body .ty-editor-toolbar-menu-divider {
+    background: transparent;
+}
+
+.ty-editor-toolbar-menu-item:is(:hover, .active),
 .context-menu.dropdown-menu>.active>a,
 .context-menu.dropdown-menu>li>a:hover,
 .menu-style-btn.active {
@@ -600,42 +652,62 @@ input:focus,
 /* ---------- 1. 标题与文本 ---------- */
 
 #write h1 {
-    font-size: 1.5rem;
-    line-height: 1.3;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
     font-weight: var(--font-strong);
-    margin: 0.75rem 0 -0.25rem 0;
+    margin: 1.25rem 0 -0.15rem 0;
     padding: 0 2rem 0 0.5rem;
 }
 
 #write h2 {
-    font-size: 1.25rem;
-    line-height: 1.35;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
     font-weight: var(--font-strong);
-    margin: 0.75rem 0 -0.25rem 0;
+    margin: 1rem 0 -0.15rem 0;
     padding: 0 2rem 0 0.5rem;
 }
 
 #write h3 {
-    font-size: 1.15rem;
-    line-height: 1.4;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
     font-weight: var(--font-strong);
-    margin: 0.5rem 0 -0.25rem 0;
+    margin: 0.75rem 0 -0.2rem 0;
     padding: 0 2rem 0 0.5rem;
 }
 
 #write h4 {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 520;
+    margin: 0.6rem 0 -0.2rem 0;
+    padding: 0 2rem 0 0.5rem;
+}
+
+#write h5 {
+    font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.5;
-    font-weight: var(--font-strong);
+    font-weight: 520;
+    letter-spacing: 0.01em;
     margin: 0.5rem 0 -0.25rem 0;
     padding: 0 2rem 0 0.5rem;
 }
 
-#write h5,
 #write h6 {
-    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
     line-height: 1.5;
-    font-weight: 600;
+    font-weight: 520;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sidebar-font-color);
     margin: 0.5rem 0 -0.25rem 0;
     padding: 0 2rem 0 0.5rem;
 }
@@ -940,7 +1012,9 @@ span[md-inline="underline"] u {
 .md-table-fig.table-figure+h1,
 .md-table-fig.table-figure+h2,
 .md-table-fig.table-figure+h3,
-.md-table-fig.table-figure+h4 {
+.md-table-fig.table-figure+h4,
+.md-table-fig.table-figure+h5,
+.md-table-fig.table-figure+h6 {
     margin-top: 0 !important;
 }
 
@@ -1248,7 +1322,7 @@ blockquote {
     padding: 0 2rem 0 0.5rem;
     border-left-width: 4px;
     color: var(--quote-font-color);
-    border-color: var(--quote-boder);
+    border-color: var(--quote-border);
 }
 
 blockquote>p {
@@ -1504,7 +1578,9 @@ hr {
 .md-hr.md-end-block+h1,
 .md-hr.md-end-block+h2,
 .md-hr.md-end-block+h3,
-.md-hr.md-end-block+h4 {
+.md-hr.md-end-block+h4,
+.md-hr.md-end-block+h5,
+.md-hr.md-end-block+h6 {
     margin-top: 0 !important;
 }
 
@@ -4316,4 +4392,27 @@ body.pin-outline #plugin-window-tab .tab-bar {
 
 .pane::-webkit-scrollbar {
     display: none;
+}
+
+/* ---------- 空配对标记可见性修正 ---------- */
+
+/* 光标停在空配对 **|** 内（Ctrl+B 之后即此态）时，Typora 会给外壳同时加 .md-empty
+   与 .md-expand，而上面的“隐藏符号标记”只认 .md-expand，于是把原生
+   `.md-empty .md-meta` 的 display:inline 保障一并覆盖：星号被压成零尺寸，配对宽度
+   归零，光标处既看不见也点不中（实测 caret 0×0、命中穿透到 <p>）。
+
+   这里补上“紧贴的正文为空则不隐藏”这一条，语义与“只隐藏紧贴正文的那一侧”一致：
+   空配对恢复原生可见，正文一旦有字就照旧隐藏，非空配对的观感与改动前完全一致。
+   前两条按内容元素是否为空判定（覆盖 strong/em/del/code/highlight/underline），
+   后两条用 Typora 自己的 md-empty 信号兜底；声明值逐条对齐原生 .md-empty 规则。 */
+#write .md-pair-s.md-expand>.md-meta.md-before:has(+ :not(.md-meta):empty),
+#write .md-pair-s.md-expand>:not(.md-meta):empty+.md-meta.md-after,
+#write .md-pair-s.md-expand.md-empty>.md-meta.md-before,
+#write .md-pair-s.md-expand.md-empty>.md-meta.md-after {
+    display: inline !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: inherit !important;
+    opacity: inherit !important;
 }
